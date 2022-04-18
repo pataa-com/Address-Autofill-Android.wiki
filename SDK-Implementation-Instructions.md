@@ -15,7 +15,7 @@
 **Step 2. Add the dependency**
 
 	dependencies {
-	        implementation 'com.github.pataa-com:Address-Autofill-Android:Tag'
+	        implementation 'com.github.pataa-com:Address-Autofill-Android:v1.0.3'
 	}
 
 
