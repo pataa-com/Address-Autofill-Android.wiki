@@ -3,7 +3,7 @@
 ![image](https://user-images.githubusercontent.com/103625941/163770534-6cec5e08-00c1-48f5-9ab8-4db4027aa820.png)
 
 
-**Step 1. Add it in your root build.gradle at the end of repositories:**
+**Step 1. Add it in your root build.gradle/settings.gradle at the end of repositories**
 
 	allprojects {
 		repositories {
@@ -32,7 +32,7 @@
 
 
 
-**Step 4. Add view on xml**
+**Step 4. Add view on xml(Don't change the id)**
 
 
         <com.pataa.sdk.PataaAutoFillView
@@ -42,22 +42,10 @@
 
 
 
-**Step 5. Create an object in activity**
+**Step 5. Set properties and listener(Only for JAVA)**
 
 
-        PataaAutoFillView pataaAddress;
-
-
-**Step 6. Initialize the object**
-
-
-        pataaAddress = findViewById(com.pataa.sdk.R.id.vPataaCodeView);
-
-
-**Step 7. Set properties and listener**
-
-
-        pataaAddress
+        ((PataaAutoFillView) findViewById(R.id.vPataaCodeView))
        .setCurrentActivity(this)//to get the result of create pataa
        .setAddressCallBack(new OnAddress() {//to get the click events
            @Override
@@ -79,23 +67,28 @@
        });
 
 
-**Step 8. Add on activity result**
+**Step . Set properties and listener(Only for Kotlin)**
 
 
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
+        findViewById<PataaAutoFillView>(R.id.vPataaCodeView)
+            .setCurrentActivity(this)
+            .setAddressCallBack(object : OnAddress {
+                override fun onNetworkIsNotAvailable() {
+                    Toast.makeText(applicationContext, "onNetworkIsNotAvailable", Toast.LENGTH_SHORT).show();
+                }
 
-        if (requestCode == REQUEST_KEY_CREATE_PATAA && data != null && data.hasExtra(ON_ACT_RSLT_PATAA_DATA)) {
-            String pc = data.getStringExtra(ON_ACT_RSLT_PATAA_DATA);
-            if (pataaAddress != null) {
-                pataaAddress.getPataadetail(pc);
-            }
-        }
-    }
+                override fun onPataaNotFound(message: String?) {
+
+                }
+
+                override fun onPataaFound(user: User?, response: Pataa?) {
+                    Toast.makeText(applicationContext, user?.getFirst_name() + " : " + response?.getFormattedAddress(), Toast.LENGTH_SHORT).show();
+                }
+            })
 
 
-**Step 8. Add PATAA api key on string.xml**
+
+**Step 7. Add PATAA api key on string.xml**
 
 
         <resources>
