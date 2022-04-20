@@ -9,12 +9,29 @@
 
 **Step 1. Add it in your root build.gradle/settings.gradle at the end of repositories**
 
+**In root build.gradle**
+
+
 	allprojects {
 		repositories {
 			...
 			maven { url 'https://jitpack.io' }
 		}
 	}
+	
+
+**OR**
+	
+**In settings.gradle**
+
+
+	dependencyResolutionManagement {
+        repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+        repositories {
+            ...
+            maven { url 'https://jitpack.io' }
+        }
+    }
 
 **Step 2. Add the dependency**
 
@@ -46,7 +63,7 @@
 
 
 
-**Step 5. Set properties and listener(Only for JAVA)**
+**Step 5. Set properties and listener(Only for JAVA)**, For kotlin skip this step
 
 
         ((PataaAutoFillView) findViewById(R.id.vPataaCodeView))
@@ -71,7 +88,7 @@
        });
 
 
-**Step 6. Set properties and listener(Only for Kotlin)**
+**Step 6. Set properties and listener(Only for Kotlin)**, For Java skip this step
 
 
         findViewById<PataaAutoFillView>(R.id.vPataaCodeView)
