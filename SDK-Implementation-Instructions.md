@@ -71,7 +71,7 @@
        });
 
 
-**Step . Set properties and listener(Only for Kotlin)**
+**Step 6. Set properties and listener(Only for Kotlin)**
 
 
         findViewById<PataaAutoFillView>(R.id.vPataaCodeView)
